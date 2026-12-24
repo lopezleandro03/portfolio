@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leandro Lopez · Compare portfolios</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../themes.css">
+  <script defer src="../experiment.js"></script>
+  <style>
+    main { padding: 5vh 0; }
+    h1 { font-size: clamp(36px, 5vw, 60px); margin: 16px 0; }
+    p { max-width: 70ch; line-height: 1.5; }
+    .options { display: grid; gap: 22px; grid-template-columns: 1fr 1fr; margin: 32px 0; }
+    .option { display: grid; gap: 14px; align-content: start; }
+    .option strong { font-size: 22px; }
+    .preview { overflow: hidden; aspect-ratio: 1.42; border: 1px solid var(--line); position: relative; }
+    iframe { width: 1280px; height: 920px; transform-origin: top left; border: 0; pointer-events: none; }
+    .links { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
+    output { display: block; margin-top: 24px; font-weight: 600; }
+    small { display: block; margin-top: 12px; color: var(--muted); }
+    @media(max-width: 800px) { .options { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-mode="compare">
+  <main class="shell">
+    <a href="../" class="text-link">Leandro Lopez · Current homepage ↗</a>
+    <h1>Two ways into the work</h1>
+    <p>Give each version 30 seconds. Can you explain what I owned, name one technical trade-off, and describe how I’d help a customer move beyond a pilot?</p>
+    <div class="options">
+      <a class="option" href="../a/"><strong>A · Enterprise leadership ↗</strong>
+        <div class="preview"><iframe src="../a/" title="Enterprise preview" tabindex="-1" inert></iframe></div>
+        <p>Starts with team leadership and the path from pilot to adoption.</p>
+      </a>
+      <a class="option" href="../b/"><strong>B · Engineering decisions ↗</strong>
+        <div class="preview"><iframe src="../b/" title="Architecture preview" tabindex="-1" inert></iframe></div>
+        <p>Starts with a routing decision in a production warranty system.</p>
+      </a>
+    </div>
+    <div class="links"><a class="primary" href="../test/">Try a random version ↗</a>
+      <a href="../a/">Open A</a><a href="../b/">Open B</a>
+    </div>
+    <output id="result"></output>
+    <small>The random link assigns one version per browser. Only that browser stores the first case opened and time to open. Direct previews are excluded.</small>
+  </main>
+</body>
+</html>

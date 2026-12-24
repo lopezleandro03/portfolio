@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" class="theme-{{theme}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Leandro Lopez · Applied AI &amp; Enterprise Engineering</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../themes.css">
+  <script defer src="../experiment.js"></script>
+</head>
+<body id="top" data-theme="{{theme}}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell header">
+    <a class="brand" href="#top">Leandro Lopez</a>
+    <nav aria-label="Sections"><a href="#work">Work</a><a href="#writing">Writing</a><a href="#about">About</a></nav>
+    <a class="header-contact" href="https://www.linkedin.com/in/leandrolopezms/">LinkedIn ↗</a>
+  </header>
+  <main class="shell" id="main">
+    {{opening}}
+    <section id="work" class="section">
+      <h2>Selected work</h2>
+      <div class="cases">
+        <article id="customers">
+          <p class="eyebrow">Enterprise adoption · Microsoft</p>
+          <h3>How do you scale a pilot across engineering teams?</h3>
+          <p>At Microsoft, our GitHub Copilot Summer Bootcamp drew 6,300 registrations from Dutch companies. That tells me how many people signed up. The question I’d take back to an engineering director is which teams kept using the tools and what they shipped.</p>
+          <details>
+            <summary>How I approach adoption</summary>
+            <h4>Pick a workflow with the customer</h4>
+            <p>I start with a task a team can show me. For a modernization pilot, I’d ask a maintainer to walk through a recent change, including the tests, code review, and release checks. That gives us a baseline and a person who can judge the result.</p>
+            <h4>Make the pilot testable</h4>
+            <p>I’d replay representative changes in a sandbox with scoped repository access. Can the agent pass existing tests? Where does a reviewer intervene? I’d compare review time, rework, and cost per accepted change before proposing a wider rollout.</p>
+            <h4>Give the next team a starting point</h4>
+            <p>As a Cloud &amp; AI Specialist, I worked with airlines, retailers, and consumer goods companies on modernization. For a rollout across teams, I’d turn the pilot into a reference repository with approved permissions, example tasks, and release checks. Each team could rerun the evaluation against its own code.</p>
+            <a href="https://nl.linkedin.com/in/leandrolopezms/en">Background and program updates ↗</a>
+          </details>
+        </article>
+        <article id="production">
+          <p class="eyebrow">Production · Azure SQL / MCP</p>
+          <h3>Five days to replace a ten-year-old system</h3>
+          <p>I rebuilt my family’s warranty application with coding agents. Around ten people use it concurrently at peak, processing hundreds of transactions a day. I owned the architecture, user testing, and cutover.</p>
+          <details>
+            <summary>Architecture, trade-offs and launch</summary>
+            <h4>The first attempt stalled</h4>
+            <p>I gave a coding agent the whole legacy application at once. It stalled before delivering a working feature. I kept the production schema fixed and specified one end-to-end path with mock data and GPT-5 nano. A technician could find an order by address, customer, or appliance model.</p>
+            <h4>Where the model earns its cost</h4>
+            <p>For recurring commands I intercepted the intent and called the relevant application logic directly. That saved a model round trip. For less predictable requests I exposed small operations through an MCP server so an assistant could combine them. Coding agents wrote the implementation.</p>
+            <h4>What users changed</h4>
+            <p>Three users tested the release. Their biggest request was WhatsApp integration because they were entering customer updates twice. I added it before launch, stopped the old App Service ahead of Monday’s shift, and shipped a hotfix after roughly 30 minutes of troubleshooting.</p>
+            <a href="https://www.linkedin.com/pulse/rebuilding-10-year-old-production-system-5-days-ai-leandro-lopez-afmmf">Read the original account ↗</a>
+          </details>
+        </article>
+        <article id="deckio">
+          <p class="eyebrow">Tech preview · Kubernetes / Copilot SDK</p>
+          <h3>DECKIO Workspace</h3>
+          <p>After creating more than 20 presentations as code, I wanted colleagues to edit decks with agents in a browser. The challenge was giving each user a private place to run an agent while letting collaborators see edits live.</p>
+          <details>
+            <summary>Inside the multi-tenant design</summary>
+            <h4>Separate the runtime from the shared deck</h4>
+            <p>GitHub sign-in establishes who is working. The platform provisions an isolated workspace on Kubernetes and starts Copilot CLI sessions with that person’s entitlements. The author can invite collaborators into a deck.</p>
+            <h4>Keep the author in the loop</h4>
+            <p>Vite updates the preview as the agent edits slide modules. I chose the Copilot SDK for session management, context, and tool calls. I directed specialist coding agents and opened a small preview to see how people worked together.</p>
+            <a href="https://www.linkedin.com/pulse/harnessing-team-agents-build-deckio-workspace-leandro-lopez-ilh6e">Read the architecture notes ↗</a>
+          </details>
+        </article>
+      </div>
+      <a class="repo" href="https://github.com/lopezleandro03/LLMs-as-a-Service">LLMs as a Service · Terraform for Azure model deployment ↗</a>
+    </section>
+    {{experience}}
+  </main>
+  <footer class="shell footer"><a href="https://github.com/lopezleandro03">GitHub ↗</a><a href="https://www.linkedin.com/in/leandrolopezms/">LinkedIn ↗</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
