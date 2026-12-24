@@ -25,7 +25,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
-          path: dist
+          path: dist/site
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: check
@@ -55,7 +55,6 @@ jobs:
       - name: Verify live pages over HTTPS
         if: steps.current.outputs.publish == 'true'
         run: |
-          for path in '' a/ b/ compare/ test/; do
-            curl -fsSL --retry 5 --retry-all-errors --max-time 20 "https://leandrolopez.me/${path}?v=$GITHUB_SHA" -o "$RUNNER_TEMP/live.html"
-            grep -q 'Leandro Lopez' "$RUNNER_TEMP/live.html"
-          done
+          curl -fsSL --retry 5 --retry-all-errors --max-time 20 "https://leandrolopez.me/?v=$GITHUB_SHA" -o "$RUNNER_TEMP/live.html"
+          grep -q 'portrait.png' "$RUNNER_TEMP/live.html"
+          curl -fsSL --retry 5 --retry-all-errors --max-time 20 "https://leandrolopez.me/portrait.png?v=$GITHUB_SHA" -o /dev/null

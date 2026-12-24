@@ -30,7 +30,8 @@ nav a:hover, .header-contact:hover, .text-link:hover { color: var(--accent); }
 .header-contact span, .text-link span { margin-inline-start: 5px; }
 .hero { min-height: clamp(510px, 43vw, 650px); padding: 56px 0; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(24px, 4.3vw, 66px); }
 .eyebrow { font: 500 11px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .13em; color: var(--accent); }
-.signal { display: inline-block; width: 7px; height: 7px; margin: 0 7px 1px 0; border-radius: 50%; background: #c85337; }
+.profile { display: flex; align-items: center; gap: 16px; }
+.profile img { width: clamp(68px, 7vw, 88px); height: auto; border-radius: 50%; }
 h1, h2 { font-family: var(--serif); font-weight: 400; }
 h1 { font-size: clamp(65px, 8.1vw, 123px); letter-spacing: -.044em; line-height: .88; margin: 22px 0 26px; }
 h1 em { color: var(--accent); font-weight: inherit; }
