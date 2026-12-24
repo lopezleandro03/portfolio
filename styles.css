@@ -82,7 +82,7 @@ h2 { font-size: clamp(48px, 5.2vw, 78px); letter-spacing: -.035em; line-height: 
 .writing-list li > a:first-child { display: grid; grid-template-columns: 115px 1fr auto; gap: 15px; align-items: baseline; padding: 19px 0; }
 .writing-list time { color: var(--muted); font: 400 12px var(--mono); }
 .writing-list h3 { font-size: clamp(17px, 2vw, 24px); letter-spacing: -.025em; }
-.writing-list p { margin-top: 4px; }
+.writing-list p { margin-top: 7px; max-width: 85ch; }
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(26px, 6vw, 95px); }
 .bio { margin-top: 18px; }
 .career-map { position: relative; aspect-ratio: 100 / 67; background: #eeece2 url("atlantic.svg") center / contain no-repeat; }
