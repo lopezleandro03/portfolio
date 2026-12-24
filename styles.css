@@ -54,6 +54,8 @@ h1 em { color: var(--accent); font-weight: inherit; }
 .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 26px; }
 h2 { font-size: clamp(48px, 5.2vw, 78px); letter-spacing: -.035em; line-height: 1; margin-top: 5px; }
 .section-head > a { padding-bottom: 5px; }
+.project-intro { margin-top: 12px; max-width: 60ch; color: var(--muted); font-size: 17px; line-height: 1.55; }
+#work .text-link { white-space: nowrap; }
 .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 19px; }
 .project a { display: block; height: 100%; border: 1px solid var(--line); }
 .project-art { position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 1.6; }
@@ -154,6 +156,8 @@ h2 { font-size: clamp(48px, 5.2vw, 78px); letter-spacing: -.035em; line-height: 
   .project-info { padding: 14px; }
 }
 @media (max-width: 670px) {
+  #work .section-head { align-items: start; flex-direction: column; }
+  #work-title { font-size: min(48px, 10vw); }
   .shell { width: calc(100% - 36px); }
   .header { min-height: 70px; flex-wrap: wrap; gap: 12px; padding: 12px 0; }
   .header-contact { display: none; }
