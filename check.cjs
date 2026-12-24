@@ -34,8 +34,9 @@ async function check() {
     assert.equal(await cities.count(), 3);
     await page.locator('#about img').evaluateAll(images => Promise.all(images.map(img => img.decode())));
     assert.equal(await page.locator('.writing-list li').count(), 5);
-    assert.equal(await page.locator('.hero-links .button, .projects article:first-child a').evaluateAll(
-      links => links.filter(a => a.href === 'https://deckio.art/' && a.target === '_blank').length), 2);
+    assert.equal(await page.locator('.hero-links .button').getAttribute('href'), '#work');
+    assert.ok(await page.locator('.projects article:first-child a').evaluate(
+      a => a.href === 'https://deckio.art/' && a.target === '_blank'));
     assert.match(await page.locator('.writing-list li:first-child a').getAttribute('href'), /linkedin\.com\/pulse\/harnessing-team/);
     assert.ok(await page.evaluate(() => [...document.links].every(link =>
       !link.hash || link.origin !== location.origin || document.getElementById(link.hash.slice(1)))));

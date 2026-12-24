@@ -35,7 +35,8 @@ nav a:hover, .header-contact:hover, .text-link:hover { color: var(--accent); }
 h1, h2 { font-family: var(--serif); font-weight: 400; }
 h1 { font-size: clamp(65px, 8.1vw, 123px); letter-spacing: -.044em; line-height: .88; margin: 22px 0 26px; }
 h1 em { color: var(--accent); font-weight: inherit; }
-.intro { color: var(--muted); max-width: 43ch; font-size: clamp(16px, 1.45vw, 20px); line-height: 1.6; }
+.intro { color: var(--muted); max-width: 50ch; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.55; }
+.intro + .intro { margin-top: .8em; }
 .hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 25px; margin-top: 29px; }
 .button { display: inline-flex; align-items: center; gap: 18px; padding: 13px 16px; background: var(--ink); color: var(--paper); }
 .button:hover { background: var(--accent); }
