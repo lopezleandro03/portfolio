@@ -88,34 +88,60 @@ h2 { font-size: clamp(48px, 5.2vw, 78px); letter-spacing: -.035em; line-height: 
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(26px, 6vw, 95px); }
 .bio { margin-top: 18px; }
 .career-map { position: relative; aspect-ratio: 100 / 67; background: #eeece2 url("atlantic.svg") center / contain no-repeat; }
-.career-map span {
+.career-map button {
   position: absolute;
   transform: translateY(-50%);
-  padding: 3px 5px;
+  padding: 6px;
+  border: none;
+  color: var(--ink);
+  cursor: pointer;
   background: var(--paper);
   font: 500 clamp(11px, 1vw, 14px) var(--mono);
 }
-.career-map span::before {
+.career-map button::before {
   content: "";
   position: absolute;
   left: -12px;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: 10px;
-  height: 10px;
-  background: var(--accent);
+  width: 12px;
+  height: 12px;
+  border: 5px solid var(--paper);
+  box-sizing: content-box;
+  background-color: var(--accent);
   border-radius: 50%;
-  box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px #a33b2540;
+  box-shadow: 0 0 0 2px #a33b2540;
 }
 .argentina { left: calc(44.8% + 12px); top: 81.04%; }
 .texas { left: calc(26.3% + 12px); top: 32.99%; }
 .netherlands { right: calc(23.5% + 12px); top: 16.12%; }
 .career-map .netherlands::before { left: calc(100% + 12px); }
+.career-map button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.career-map button.active { background: var(--accent); color: var(--paper); }
+.map-tip {
+  position: absolute;
+  z-index: 1;
+  width: min(96%, 355px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 15px 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 8px 28px #30261724;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.employer { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
+.employer img, .map-tip img { display: block; height: 19px; width: auto; }
+.map-tip img { height: 16px; margin-bottom: 6px; }
+.map-tip div + img { margin-top: 12px; }
+.roles h3 span { display: block; font-weight: 500; font-size: .8em; letter-spacing: -.015em; }
 @media (min-width: 671px) and (min-height: 720px) {
   .about > :first-child { position: sticky; top: 24px; align-self: start; }
 }
 .roles article { border-bottom: 1px solid var(--line); margin-bottom: 21px; }
-.roles h3 { font-size: clamp(20px, 1.85vw, 28px); letter-spacing: -.035em; margin: 6px 0; }
+.roles h3 { font-size: clamp(20px, 1.85vw, 28px); letter-spacing: -.035em; margin: 13px 0 7px; }
 .about p:not(.eyebrow) { max-width: 57ch; margin-bottom: 16px; color: var(--muted); line-height: 1.65; font-size: 17px; }
 .footer { min-height: 85px; border-top: 1px solid var(--line); }
 @media (max-width: 880px) {

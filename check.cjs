@@ -29,8 +29,10 @@ async function check() {
     await page.route('https://**/*', route => route.abort());
     await page.goto(base);
     assert.equal(await page.locator('h1').count(), 1);
-    assert.equal(await page.locator('.roles article').count(), 6);
-    assert.equal(await page.locator('.career-map span').count(), 3);
+    assert.equal(await page.locator('.roles article').count(), 5);
+    const cities = page.locator('.career-map button');
+    assert.equal(await cities.count(), 3);
+    await page.locator('#about img').evaluateAll(images => Promise.all(images.map(img => img.decode())));
     assert.equal(await page.locator('.writing-list li').count(), 5);
     assert.ok(await page.evaluate(() => [...document.links].every(link =>
       !link.hash || link.origin !== location.origin || document.getElementById(link.hash.slice(1)))));
@@ -42,7 +44,28 @@ async function check() {
       assert.ok(await portrait.isVisible());
       const box = await portrait.boundingBox();
       assert.ok(box.y >= 0 && box.y + box.height < 920);
+      for (const city of await cities.all()) {
+        await city.hover();
+        const tip = page.locator('[role=tooltip]:visible');
+        await tip.waitFor();
+        assert.equal(await tip.getAttribute('id'), await city.getAttribute('aria-describedby'));
+        const bounds = await tip.boundingBox();
+        assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= width);
+        await page.keyboard.press('Escape');
+        assert.equal(await tip.count(), 0);
+      }
+      await page.evaluate(() => window.scrollTo(0, 0));
     }
+    await cities.first().focus();
+    await page.keyboard.press('Tab');
+    await page.locator('#houston').waitFor();
+    const mobile = await browser.newPage({ hasTouch: true, viewport: { width: 390, height: 844 } });
+    await mobile.route('https://**/*', route => route.abort());
+    await mobile.goto(base);
+    await mobile.locator('.netherlands').tap();
+    await mobile.locator('#amsterdam').waitFor({ timeout: 3000 });
+    await mobile.locator('.netherlands').tap();
+    assert.ok(await mobile.locator('#amsterdam').isHidden());
     assert.deepEqual(errors, []);
     console.log('Verified portrait, navigation, writing and career map at five widths.');
   } finally {
