@@ -33,7 +33,8 @@ nav a:hover, .header-contact:hover, .text-link:hover { color: var(--accent); }
 .profile { display: flex; align-items: center; gap: 16px; }
 .profile img { width: clamp(68px, 7vw, 88px); height: auto; border-radius: 50%; }
 h1, h2 { font-family: var(--serif); font-weight: 400; }
-h1 { font-size: clamp(65px, 8.1vw, 123px); letter-spacing: -.044em; line-height: .88; margin: 22px 0 26px; }
+.hero-copy { container-type: inline-size; }
+h1 { font-size: 14.4cqi; letter-spacing: -.044em; line-height: .98; margin: 22px 0 26px; }
 h1 em { color: var(--accent); font-weight: inherit; }
 .intro { color: var(--muted); max-width: 50ch; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.55; }
 .intro + .intro { margin-top: .8em; }
@@ -150,7 +151,6 @@ h2 { font-size: clamp(48px, 5.2vw, 78px); letter-spacing: -.035em; line-height: 
 @media (max-width: 880px) {
   .shell { width: calc(100% - 48px); }
   .hero { min-height: auto; }
-  h1 { font-size: clamp(60px, 9.5vw, 83px); }
   .project-info { padding: 14px; }
 }
 @media (max-width: 670px) {
@@ -162,7 +162,6 @@ h2 { font-size: clamp(48px, 5.2vw, 78px); letter-spacing: -.035em; line-height: 
   .brand { gap: 7px; font-size: 14px; }
   .mark { width: 26px; height: 26px; font-size: 18px; }
   .hero { grid-template-columns: 1fr; padding: 43px 0 29px; gap: 29px; }
-  h1 { font-size: clamp(60px, 12vw, 82px); }
 
   .section { padding: 29px 0 44px; }
   .section-head { gap: 10px; }
