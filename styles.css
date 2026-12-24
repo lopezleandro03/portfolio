@@ -80,11 +80,9 @@ h2 { font-size: clamp(48px, 5.2vw, 78px); letter-spacing: -.035em; line-height: 
 .writing-list li { border-top: 1px solid var(--line); }
 .writing-list li:last-child { border-bottom: 1px solid var(--line); }
 .writing-list li > a:first-child { display: grid; grid-template-columns: 115px 1fr auto; gap: 15px; align-items: baseline; padding: 19px 0; }
-.writing-list time, .original { color: var(--muted); font: 400 12px var(--mono); }
+.writing-list time { color: var(--muted); font: 400 12px var(--mono); }
 .writing-list h3 { font-size: clamp(17px, 2vw, 24px); letter-spacing: -.025em; }
 .writing-list p { margin-top: 4px; }
-.writing-list .original { display: inline-block; margin: 0 0 18px 130px; text-decoration: underline; text-underline-offset: 3px; }
-.original:hover { color: var(--accent); }
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(26px, 6vw, 95px); }
 .bio { margin-top: 18px; }
 .career-map { position: relative; aspect-ratio: 100 / 67; background: #eeece2 url("atlantic.svg") center / contain no-repeat; }
@@ -168,7 +166,6 @@ h2 { font-size: clamp(48px, 5.2vw, 78px); letter-spacing: -.035em; line-height: 
   .deck-front strong { font-size: clamp(26px, 8vw, 42px); }
   .writing-list li > a:first-child { grid-template-columns: 1fr auto; gap: 5px 12px; }
   .writing-list time { grid-column: span 2; }
-  .writing-list .original { margin-left: 0; }
 }
 @media (max-width: 420px) {
   .section-head { align-items: start; flex-direction: column; }
