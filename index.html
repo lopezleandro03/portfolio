@@ -4,7 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Leandro Lopez leads solution engineering for Cloud, AI, and Agentic SDLC at Microsoft Netherlands. Explore his projects, articles, and international experience.">
-  <meta name="theme-color" content="#f6f4ed">
+  <meta name="theme-color" content="#fafafa">
+  <script>
+    const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+    let preference;
+    try { preference = localStorage.getItem("theme"); } catch {}
+    function applyTheme() {
+      const dark = preference ? preference === "dark" : systemTheme.matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      document.querySelector('meta[name="theme-color"]').content = dark ? "#171717" : "#fafafa";
+    }
+    applyTheme();
+    systemTheme.addEventListener("change", applyTheme);
+  </script>
   <meta property="og:title" content="Leandro Lopez — AI & Developer Platforms">
   <meta property="og:description" content="Selected projects and articles on building software with AI.">
   <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
@@ -22,7 +34,15 @@
     <nav aria-label="Main navigation">
       <a href="#work">Projects</a><a href="#about">Experience &amp; About</a><a href="#writing">Articles</a>
     </nav>
-    <a class="header-contact" href="https://www.linkedin.com/in/leandrolopezms/" target="_blank" rel="noopener noreferrer">Connect <span aria-hidden="true">↗</span></a>
+    <div class="header-actions">
+      <a class="header-contact" href="https://www.linkedin.com/in/leandrolopezms/" target="_blank" rel="noopener noreferrer">Connect <span aria-hidden="true">↗</span></a>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/></g>
+        </svg>
+      </button>
+    </div>
   </header>
   <main id="main" class="shell">
     <section class="hero" aria-labelledby="hero-title">
@@ -44,41 +64,41 @@
           <title id="stack-title">My work spans software engineering, DevOps, cloud architecture, leadership, AI and agentic SDLC.</title>
           <defs>
             <pattern id="mesh" width="28" height="14" patternUnits="userSpaceOnUse">
-              <path d="M0 0 28 14M0 14 28 0" stroke="#edb289" stroke-width=".65" opacity=".32"/>
+              <path d="M0 0 28 14M0 14 28 0" stroke="var(--mesh)" stroke-width=".65" opacity=".32"/>
             </pattern>
             <g id="plate" stroke="currentColor" stroke-linejoin="round" stroke-width="1.4">
-              <path d="M-112 0v10L0 66l112-56V0" fill="#292622"/>
+              <path d="M-112 0v10L0 66l112-56V0" fill="var(--depth)"/>
               <path d="M0 56v10l112-56V0" fill="currentColor" fill-opacity=".45"/>
-              <path d="M-112 0 0-56 112 0 0 56Z" fill="#302821"/>
+              <path d="M-112 0 0-56 112 0 0 56Z" fill="var(--plate)"/>
               <path d="M-112 0 0-56 112 0 0 56Z" fill="url(#mesh)"/>
               <path d="M112 0h30" stroke-width="1"/>
               <circle cx="142" r="3" fill="currentColor"/>
             </g>
           </defs>
-          <path d="M28 87V392M252 87V392M140 143V448" stroke="#ddaa84" stroke-dasharray="3 5" opacity=".6"/>
-          <g transform="translate(140 392)" color="#998679">
+          <path d="M28 87V392M252 87V392M140 143V448" stroke="#90b9ae" stroke-dasharray="3 5" opacity=".6"/>
+          <g transform="translate(140 392)" color="#85948f" style="--strength: 10%">
             <use href="#plate"/>
             <text class="wide" x="155" y="7">Software Engineering</text>
             <text class="compact" x="155" y="-5">Software<tspan x="155" dy="26">Engineering</tspan></text>
           </g>
-          <g transform="translate(140 331)" color="#bb8d70">
+          <g transform="translate(140 331)" color="#8ba99f" style="--strength: 28%">
             <use href="#plate"/>
             <text x="155" y="7">DevOps</text>
           </g>
-          <g transform="translate(140 270)" color="#d49167">
+          <g transform="translate(140 270)" color="#84bdac" style="--strength: 46%">
             <use href="#plate"/>
             <text class="wide" x="155" y="7">Cloud Architecture</text>
             <text class="compact" x="155" y="-5">Cloud<tspan x="155" dy="26">Architecture</tspan></text>
           </g>
-          <g transform="translate(140 209)" color="#df8558">
+          <g transform="translate(140 209)" color="#70c9ae" style="--strength: 64%">
             <use href="#plate"/>
             <text x="155" y="7">Leadership</text>
           </g>
-          <g transform="translate(140 148)" color="#ef8054">
+          <g transform="translate(140 148)" color="#55d5ad" style="--strength: 82%">
             <use href="#plate"/>
             <text x="155" y="7">AI</text>
           </g>
-          <g transform="translate(140 87)" color="#ff9464">
+          <g transform="translate(140 87)" color="#36e3ad" style="--strength: 100%">
             <use href="#plate"/>
             <text x="155" y="7">Agentic SDLC</text>
           </g>

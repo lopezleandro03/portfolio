@@ -28,6 +28,16 @@ async function check() {
     page.on('response', res => { if (res.status() >= 400) errors.push(res.url()); });
     await page.route('https://**/*', route => route.abort());
     await page.goto(base);
+    const toggle = page.locator('.theme-toggle');
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.getByRole('button', { name: 'Switch to light mode' }).waitFor();
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+    await toggle.press('Enter');
+    await page.reload();
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
+    await toggle.click();
+    await page.reload();
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
     assert.equal(await page.locator('h1').count(), 1);
     assert.equal(await page.locator('.roles article').count(), 5);
     const cities = page.locator('.career-map button');
@@ -44,6 +54,9 @@ async function check() {
     await portrait.evaluate(img => img.decode());
     for (const width of [1440, 1024, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 920 });
+      await toggle.click();
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+      await toggle.click();
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       assert.ok(await portrait.isVisible());
       assert.equal(await page.locator('.hero-art text:visible').count(), 6);
@@ -67,12 +80,15 @@ async function check() {
     const mobile = await browser.newPage({ hasTouch: true, viewport: { width: 390, height: 844 } });
     await mobile.route('https://**/*', route => route.abort());
     await mobile.goto(base);
+    const initialTheme = await mobile.locator('html').getAttribute('data-theme');
+    await mobile.locator('.theme-toggle').tap();
+    assert.notEqual(await mobile.locator('html').getAttribute('data-theme'), initialTheme);
     await mobile.locator('.netherlands').tap();
     await mobile.locator('#amsterdam').waitFor({ timeout: 3000 });
     await mobile.locator('.netherlands').tap();
     assert.ok(await mobile.locator('#amsterdam').isHidden());
     assert.deepEqual(errors, []);
-    console.log('Verified portrait, navigation, writing and career map at five widths.');
+    console.log('Verified theme detection and persistence, keyboard and touch controls, layout and career map.');
   } finally {
     await browser.close();
   }

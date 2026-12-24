@@ -1,3 +1,19 @@
+const themeToggle = document.querySelector(".theme-toggle");
+function updateToggle() {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  themeToggle.title = `Switch to ${next} mode`;
+  themeToggle.setAttribute("aria-label", themeToggle.title);
+}
+themeToggle.addEventListener("click", () => {
+  preference = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("theme", preference); } catch {}
+  applyTheme();
+  updateToggle();
+});
+systemTheme.addEventListener("change", updateToggle);
+updateToggle();
+themeToggle.hidden = false;
+
 const careerMap = document.querySelector(".career-map");
 let activeCity;
 let closeTimer;
