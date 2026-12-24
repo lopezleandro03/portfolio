@@ -34,6 +34,9 @@ async function check() {
     assert.equal(await cities.count(), 3);
     await page.locator('#about img').evaluateAll(images => Promise.all(images.map(img => img.decode())));
     assert.equal(await page.locator('.writing-list li').count(), 5);
+    assert.equal(await page.locator('.hero-links .button, .projects article:first-child a').evaluateAll(
+      links => links.filter(a => a.href === 'https://deckio.art/' && a.target === '_blank').length), 2);
+    assert.match(await page.locator('.writing-list li:first-child a').getAttribute('href'), /linkedin\.com\/pulse\/harnessing-team/);
     assert.ok(await page.evaluate(() => [...document.links].every(link =>
       !link.hash || link.origin !== location.origin || document.getElementById(link.hash.slice(1)))));
     const portrait = page.locator('.profile img');
@@ -42,6 +45,7 @@ async function check() {
       await page.setViewportSize({ width, height: 920 });
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       assert.ok(await portrait.isVisible());
+      assert.equal(await page.locator('.hero-art text:visible').count(), 6);
       const box = await portrait.boundingBox();
       assert.ok(box.y >= 0 && box.y + box.height < 920);
       for (const city of await cities.all()) {
