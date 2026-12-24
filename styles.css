@@ -23,7 +23,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .header, .footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .header { min-height: 82px; border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 700; white-space: nowrap; }
-.mark { display: grid; place-items: center; width: 33px; height: 33px; background: var(--ink); color: var(--paper); font: italic 21px var(--serif); }
 nav { display: flex; gap: clamp(18px, 3.2vw, 48px); }
 nav a, .header-contact, .text-link, .button { font-size: 14px; font-weight: 700; }
 nav a:hover, .header-contact:hover, .text-link:hover { color: var(--accent); }
@@ -164,7 +163,7 @@ h2 { font-size: clamp(48px, 5.2vw, 78px); letter-spacing: -.035em; line-height: 
   nav { gap: 13px; }
   nav a { font-size: 13px; }
   .brand { gap: 7px; font-size: 14px; }
-  .mark { width: 26px; height: 26px; font-size: 18px; }
+  .mark { width: 26px; height: 26px; }
   .hero { grid-template-columns: 1fr; padding: 43px 0 29px; gap: 29px; }
 
   .section { padding: 29px 0 44px; }
